@@ -5,6 +5,12 @@ on:
     tags:
       - "v*"
 
+# The GITHUB_TOKEN is read-only by default; creating a release needs write access
+# to repository contents, otherwise the release step fails with
+# "Resource not accessible by integration".
+permissions:
+  contents: write
+
 jobs:
   create-curapackages:
     name: "Tagged Release"
